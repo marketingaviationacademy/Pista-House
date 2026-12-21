@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Open Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-aviation-red: #e1261c;
+  --color-aviation-red-hover: #c61e15;
+  --color-aviation-charcoal: #2f393f;
+  --color-aviation-slate: #5c6870;
+  --color-aviation-green: #1e6b45;
+  --color-aviation-green-hover: #175436;
+  --color-aviation-green-soft: #f2f8f4;
+  --color-aviation-green-border: #c5dfd0;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: "Open Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #ffffff;
+    color: #2f393f;
+    overflow-x: hidden;
+  }
+}
+
+/* Opening animations */
+@keyframes fadeInSmooth {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes flightPathReveal {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 180;
+  }
+  to {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes tickScaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Gentle Step 02 attention animation after Step 01 is visited */
+@keyframes stepTwoPulseButton {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.022);
+  }
+}
+
+@keyframes stepTwoGlowRing {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.58;
+    transform: scale(1.032, 1.12);
+  }
+}
+
+@keyframes buttonTapConfirm {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(0.975);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in-logo {
+  animation: fadeInSmooth 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in-heading {
+  animation: fadeInUp 580ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+
+.animate-fade-in-subtitle {
+  animation: fadeInUp 580ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+}
+
+.animate-fade-in-graphics {
+  animation: fadeInSmooth 850ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+}
+
+.animate-flight-path {
+  stroke-dasharray: 180;
+  animation: flightPathReveal 1100ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+}
+
+.animate-card-one {
+  animation: fadeInUp 620ms cubic-bezier(0.16, 1, 0.3, 1) 220ms both;
+}
+
+.animate-card-two {
+  animation: fadeInUp 620ms cubic-bezier(0.16, 1, 0.3, 1) 310ms both;
+}
+
+.animate-footer-in {
+  animation: fadeInSmooth 600ms cubic-bezier(0.16, 1, 0.3, 1) 380ms both;
+}
+
+.animate-tick-in {
+  animation: tickScaleIn 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-visited-label {
+  animation: fadeInSmooth 400ms ease 80ms both;
+}
+
+.animate-button-confirm {
+  animation: buttonTapConfirm 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.step-two-attention-btn {
+  animation: stepTwoPulseButton 2.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.step-two-attention-glow {
+  animation: stepTwoGlowRing 2.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-logo,
+  .animate-fade-in-heading,
+  .animate-fade-in-subtitle,
+  .animate-fade-in-graphics,
+  .animate-flight-path,
+  .animate-card-one,
+  .animate-card-two,
+  .animate-footer-in,
+  .animate-tick-in,
+  .animate-visited-label,
+  .animate-button-confirm,
+  .step-two-attention-btn,
+  .step-two-attention-glow {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}

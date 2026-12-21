@@ -1,0 +1,6 @@
+{
+  "name": "Airways Aviation Academy – Student Pilot Journey Gateway",
+  "description": "Your pilot journey starts here. Explore Airways Aviation Academy Hyderabad and register your interest in professional pilot training.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
